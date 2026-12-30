@@ -1,39 +1,30 @@
-// 只处理星轨相逢范围内的游戏和图标，不接管其它作品。
-const rev='4b01d9e83efebe08',root=self.registration.scope,assetPaths=["star.webmanifest", "star-180.png", "star-192.png", "star-512.png"];
-const url=p=>new URL(p,root).href;
-const prefix='orbit-tablet:'+root+':',name=prefix+rev,game=url('start.html');
-const entries=new Set([url('./'),url('index.html'),game]);
-const assets=new Set(assetPaths.map(url));
-async function install(){
- const store=await caches.open(name);
- let page;
- for(const mode of ['force-cache','reload']){
-  const r=await fetch(game,{cache:mode});
-  if(!r.ok)continue;
-  const source=await r.text();
-  if(source.endsWith('<!--star-'+rev+'-->')){
-   page=new Response(source,{headers:{'Content-Type':'text/html;charset=utf-8'}});break
-  }
- }
- if(!page)throw Error('等待版本同步');
- await store.put(game,page);
- await store.addAll([...assets]);
- await self.skipWaiting()
-}
-self.addEventListener('install',e=>e.waitUntil(install()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{
- await self.clients.claim();
- for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==name)await caches.delete(k)
-})()));
-self.addEventListener('fetch',e=>{
- const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||u.origin!==location.origin)return;
- const key=u.origin+u.pathname;
- if(r.mode==='navigate'&&entries.has(key)){
-  e.respondWith((async()=>{
-   const stored=await caches.match(game,{cacheName:name});
-   if(stored)return stored;
-   return fetch(r)
+// 只接管 orbit 文件夹。整套资源可用后，游戏才会替换已存好的入口。
+const root=self.registration.scope,home=new URL('./',root).href,html=home+'index.html';
+const store='orbit-quick:'+root;
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{
+ const r=event.request,u=new URL(r.url),key=u.origin+u.pathname;
+ if(r.method!=='GET'||!key.startsWith(home))return;
+ if(r.mode==='navigate'&&(key===home||key===html||key===home+'start.html')){
+  event.respondWith((async()=>{
+   const saved=await caches.match(home,{cacheName:store}).catch(()=>null);
+   if(!saved){
+    const old=await caches.match(home+'start.html');
+    if(!old)return fetch(r);
+    if(u.searchParams.has('saved'))return old;
+    return fetch(r,{cache:'no-cache'}).then(v=>v.ok?v:old).catch(()=>old)
+   }
+   if(u.searchParams.has('saved'))return saved;
+   const fresh=fetch(r,{cache:'no-cache'}).then(async res=>{
+    if(!res.ok||res.redirected)return saved;
+    const body=await res.text();
+    if(!body.includes('name="orbit-release"')||!body.trim().endsWith('</html>'))return saved;
+    return new Response(body,{headers:{'Content-Type':'text/html; charset=utf-8'}})
+   }).catch(()=>saved);
+   return Promise.race([fresh,new Promise(resolve=>setTimeout(()=>resolve(saved),2500))])
   })())
- }else if(assets.has(key))e.respondWith(caches.match(key,{cacheName:name}).then(x=>x||fetch(r)))
+ }else if(/\/((?:orbit|star)\.webmanifest|star-(180|192|512)\.png)$/.test(key)){
+  event.respondWith(caches.match(key,{cacheName:store}).then(saved=>saved||fetch(r)).catch(()=>fetch(r)))
+ }
 })

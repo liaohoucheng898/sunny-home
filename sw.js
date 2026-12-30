@@ -1,54 +1,28 @@
-// 只在游戏已经可操作后注册。缓存仅收录当前游戏所需的页面、图标、安装封面和窗景。
-const version="0d05725e23ad"
-const files=[["play44.html",25665571],["sunny.svg",423],["window-c1181e259e34.png",2923559],["sunny-180.png",3715],["sunny-192.png",3829],["sunny-512.png",16638],["ipad44.html",3646],["portal44.png",438620],["sunny44.webmanifest",405]]
-const root=self.registration.scope
-const prefix='sunny-home-'+root+'-'
-const name=prefix+version
-const url=p=>new URL(p,root).href
-const start=url('play44.html')
-const paths=new Set(files.map(([path])=>url(path)))
-const entries=new Set(['./','index.html','v42.html','v42','start.html','start','play44.html','play44'].map(url))
-async function install(){
- const cache=await caches.open(name)
- for(const [path,size] of files){
-  const key=url(path)
-  const main=key===start
-  // 首次打开时尽量复用浏览器刚收到的完整页面，网址改写后也要能保存。
-  let response=await fetch(main&&self.location.host.endsWith('.chatgpt.site')?url('play44'):key,{cache:main?'force-cache':'default'})
-  if(!response.ok||new URL(response.url).origin!==self.location.origin)throw Error('资源不可用')
-  if(main){
-   // 用二进制保存整页，只解码首尾，避免在游戏运行时再展开一整份大字符串。
-   const valid=data=>data.byteLength===size&&new TextDecoder().decode(data.slice(0,512)).includes('name="sunny-build" content="'+version+'"')&&
-    new TextDecoder().decode(data.slice(-32)).endsWith('<!--sunny-end-->')
-   let data=await response.arrayBuffer()
-   if(!valid(data)){
-    response=await fetch(key,{cache:'reload'})
-    data=await response.arrayBuffer()
-    if(!response.ok||!valid(data))throw Error('页面未完整更新')
-   }
-   response=new Response(data,{headers:{'Content-Type':'text/html;charset=utf-8'}})
-  }else if((await response.clone().blob()).size!==size)throw Error('文件不完整')
-  await cache.put(key,response)
- }
- await self.skipWaiting()
-}
-self.addEventListener('install',event=>event.waitUntil(install()))
-self.addEventListener('activate',event=>event.waitUntil((async()=>{
- await self.clients.claim()
- for(const previous of await caches.keys())if(previous.startsWith(prefix)&&previous!==name)await caches.delete(previous)
-})()))
+// 只拦截小屋入口与图标，星轨相逢的两个目录独立更新。
+const home=self.registration.scope,store='sunny-parts:'+home
+const entries=new Set(['','index.html','start','start.html','v42','v42.html','play44','play44.html'])
+const resources=new Set(['sunny.svg','sunny-180.png','sunny-192.png','sunny-512.png','sunny44.webmanifest','sunny.webmanifest','portal44.png','ipad44.html'])
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',event=>{
- const req=event.request,dest=new URL(req.url)
- if(req.method!=='GET'||dest.origin!==self.location.origin)return
- const page=req.mode==='navigate'&&entries.has(dest.origin+dest.pathname)
- const install=req.mode==='navigate'&&[url('ipad44.html'),url('ipad44')].includes(dest.origin+dest.pathname)
- const key=page?start:install?url('ipad44.html'):req.url
- if(!paths.has(key))return
+ const r=event.request,u=new URL(r.url),p=u.origin+u.pathname
+ if(r.method!=='GET'||!p.startsWith(home))return
+ let path=p.slice(home.length)
+ if(path==='ipad44')path='ipad44.html'
+ const game=r.mode==='navigate'&&entries.has(path)
+ if(!game&&!resources.has(path))return
  event.respondWith((async()=>{
-  try{
-   const saved=await caches.match(key,{cacheName:name})
-   if(saved)return saved
-  }catch{}
-  return fetch(req)
+  const dest=home+(game?'play44.html':path)
+  const saved=await caches.match(dest,{cacheName:store}).catch(()=>null)||await caches.match(dest).catch(()=>null)
+  if(!saved)return fetch(r)
+  if(u.searchParams.has('saved')||!game&&path!=='ipad44.html')return saved
+  const live=fetch(dest,{cache:'no-cache'}).then(async res=>{
+   if(!res.ok)return saved
+   if(!game)return res
+   const html=await res.text()
+   if(!html.includes('name="sunny-build"')||!html.endsWith('<!--sunny-end-->'))return saved
+   return new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8'}})
+  }).catch(()=>saved)
+  return Promise.race([live,new Promise(resolve=>setTimeout(()=>resolve(saved),2500))])
  })())
 })

@@ -6,10 +6,15 @@ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url),key=u.origin+u.pathname;
  if(r.method!=='GET'||!key.startsWith(home))return;
- if(r.mode==='navigate'&&(key===home||key===html)){
+ if(r.mode==='navigate'&&(key===home||key===html||key===home+'start.html')){
   event.respondWith((async()=>{
    const saved=await caches.match(home,{cacheName:store}).catch(()=>null);
-   if(!saved)return fetch(r);
+   if(!saved){
+    const old=await caches.match(home+'start.html');
+    if(!old)return fetch(r);
+    if(u.searchParams.has('saved'))return old;
+    return fetch(r,{cache:'no-cache'}).then(v=>v.ok?v:old).catch(()=>old)
+   }
    if(u.searchParams.has('saved'))return saved;
    const fresh=fetch(r,{cache:'no-cache'}).then(async res=>{
     if(!res.ok||res.redirected)return saved;
@@ -19,7 +24,7 @@ self.addEventListener('fetch',event=>{
    }).catch(()=>saved);
    return Promise.race([fresh,new Promise(resolve=>setTimeout(()=>resolve(saved),2500))])
   })())
- }else if(/\/(orbit\.webmanifest|star-(180|192|512)\.png)$/.test(key)){
+ }else if(/\/((?:orbit|star)\.webmanifest|star-(180|192|512)\.png)$/.test(key)){
   event.respondWith(caches.match(key,{cacheName:store}).then(saved=>saved||fetch(r)).catch(()=>fetch(r)))
  }
 })
