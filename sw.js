@@ -1,6 +1,6 @@
 // This worker serves only the game files listed by the builder.
-const version="166e40116493"
-const files=[["./",160690],["play-4442bfdfa6c4.js",1075080],["sunny.svg",423],["window-c1181e259e34.png",2923559],["cat-871d9ee15b82.bin",4194304],["cat-35fd9092dbfb.bin",4194304],["cat-346c4632ecae.bin",4194304],["cat-fc03b8d342e0.bin",4194304],["cat-d5248c877adb.bin",4194304],["cat-ed03c7997beb.bin",4194304],["cat-347180f6a5d6.bin",2612431]]
+const version="f04c96bf8ded"
+const files=[["./",172178],["play-6d4a5da63f69.js",1194298],["sunny.svg",423],["window-c1181e259e34.png",2923559],["cat-871d9ee15b82.bin",4194304],["cat-35fd9092dbfb.bin",4194304],["cat-346c4632ecae.bin",4194304],["cat-fc03b8d342e0.bin",4194304],["cat-d5248c877adb.bin",4194304],["cat-ed03c7997beb.bin",4194304],["cat-347180f6a5d6.bin",2612431],["sunny-180.png",3715],["sunny-192.png",3829],["sunny-512.png",16638],["sunny.webmanifest",391]]
 const prefix='sunny-home-'+self.registration.scope+'-'
 const name=prefix+version
 const root=self.registration.scope
@@ -13,7 +13,7 @@ async function install(){
  await Promise.all(files.map(async ([path,size])=>{
   const key=url(path)
   // Content-addressed assets can be reused after a retry or a shell update.
-  const reusable=path!=='./'&&path!=='sunny.svg'
+  const reusable=/^(?:cat|window|play)-[a-f0-9]+\./.test(path)
   let result=reusable&&await caches.match(key)
   if(!result)result=await fetch(key,{cache:'no-cache',credentials:'same-origin'})
   if(!result.ok||result.redirected)throw new Error('Missing game asset')
@@ -36,7 +36,7 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET')return
  const dest=new URL(request.url)
  if(dest.origin!==self.location.origin)return
- const key=request.mode==='navigate'&&(url('./')===dest.origin+dest.pathname||url('index.html')===dest.origin+dest.pathname)?root:request.url
+ const key=request.mode==='navigate'&&['./','index.html','v42.html','v42'].some(path=>url(path)===dest.origin+dest.pathname)?root:request.url
  if(!paths.has(key))return
  event.respondWith((async()=>{
   const cache=await caches.open(name)
