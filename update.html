@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="sunny-build" content="aa1f4b0298c15df2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="zh-CN"><meta charset="utf-8"><meta name="sunny-build" content="fd4846cccfe6d124"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<title>晴天小屋 V45.1 · 餐厅的一天</title>
+<title>晴天小屋 V45.2 · 餐厅的一天</title>
 <meta name="theme-color" content="#faf9f5">
 <meta name="apple-mobile-web-app-title" content="晴天小屋">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -755,14 +755,14 @@ body.home:not(.dayOpen,.outdoors,.visiting,.practising,.fallen):has(#loading[hid
 <nav id="motion" aria-label="动作"><button data-walk="rest">站姿</button><button data-walk="loop" aria-pressed="true">原地走</button><button data-walk="go">向前走</button><button data-walk="free">自由走</button><i></i><button id="express" aria-controls="gallery" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10v1m8-1v1m-7 3q3 4 6 0"/></svg>表情</button></nav>
 <div class="actions"><button id="mode" aria-pressed="false">正面投影</button><button id="ref" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.4"/><path d="m4 17 5-4 3 2 5-5 4 4"/></svg>并排对照</button></div></header>
 <button id="door" title="进入晴天小屋"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3zM9 21v-7h6v7"/></svg>晴天小屋</button>
-<div id="veil"></div><div id="homeBar"><div class="sign"><svg width="37" height="37" viewBox="0 0 36 36"><circle cx="18" cy="18" r="8.4" fill="#ffdc8c"/><path d="M18 2v4m0 24v4M2 18h4m24 0h4M6.5 6.5l3 3m17 17 3 3m0-23-3 3m-17 17-3 3"/></svg><div class="homeTitle"><small>晴天小镇</small><h1>晴天小屋</h1><span id="gameVersion" aria-label="当前版本 V45.1">V45.1</span></div></div>
+<div id="veil"></div><div id="homeBar"><div class="sign"><svg width="37" height="37" viewBox="0 0 36 36"><circle cx="18" cy="18" r="8.4" fill="#ffdc8c"/><path d="M18 2v4m0 24v4M2 18h4m24 0h4M6.5 6.5l3 3m17 17 3 3m0-23-3 3m-17 17-3 3"/></svg><div class="homeTitle"><small>晴天小镇</small><h1>晴天小屋</h1><span id="gameVersion" aria-label="当前版本 V45.2">V45.2</span></div></div>
  <div id="destinations" aria-label="去房间"></div>
  <div id="schoolTime" hidden><span></span><button id="period"></button></div>
  <div id="townBar" hidden><button id="townView">回到门厅</button><button id="campusHome" hidden>回校园</button><button id="standUp" hidden>站起来</button><button id="leaveShop">走出门</button></div>
  <div id="outsideTabs" hidden><button id="backHome">回晴天小屋</button><button id="both">看两栋房子</button><button id="visit">去邻家</button><button id="street">家门口小店</button></div>
  <div class="homeTools"><button id="resolution" aria-label="高清画质" aria-pressed="true" title="当前高清，点按切换到流畅">高清</button><button id="whole" aria-label="复位视角" title="复位视角"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.7 7M4 4v6h6"/></svg></button><button id="near" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>跟随她</span></button><button id="studio">手办展示<svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
 </div>
-<section><aside><img alt="手绘原作"></aside><main><canvas aria-label="晴天小屋和猫耳少女"></canvas><p id="loading" role="status"><strong>晴天小屋　V45.1</strong><span id="loadHint">正在打开小屋…</span><progress id="loadBar" max="100" value="0"></progress><span class="startOptions"><button id="tryAgain">重试</button><label>打开本地文件<input id="localGame" type="file"></label></span><button id="older" hidden>玩已保存的版本</button><small id="localTip"></small></p><div id="markers"></div></main>
+<section><aside><img alt="手绘原作"></aside><main><canvas aria-label="晴天小屋和猫耳少女"></canvas><p id="loading" role="status"><strong>晴天小屋　V45.2</strong><span id="loadHint">正在打开小屋…</span><progress id="loadBar" max="100" value="0"></progress><span class="startOptions"><button id="tryAgain">重试</button><label>打开本地文件<input id="localGame" type="file"></label></span><button id="older" hidden>玩已保存的版本</button><small id="localTip"></small></p><div id="markers"></div></main>
 <div id="gallery" hidden>
  <div class="line"><h2>表情展示</h2><button id="slide" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2l9 6-9 6Z"/></svg><span>自动轮播</span></button></div>
  <div id="moods" role="group" aria-label="九种表情"></div>
@@ -871,30 +871,86 @@ async function piece([hash,len],position){
  pending.add(position)
 }
 
-function watchVersion(){
- const badge=document.getElementById('gameVersion');
- if(!badge||!/^https?:$/.test(location.protocol))return;
- const current=badge.textContent;
- let active=false,prompt;
- async function check(){
-  if(active||document.hidden||!navigator.onLine||prompt)return;
-  active=true;
+// 仅在入口检查与前台恢复时更新。玩家已开始操作时，留到下一次启动。
+const currentLabel='V45.2'
+const firstQuery=new URL(location.href).searchParams
+const useSaved=firstQuery.has('saved')
+let touched=false,started=false,checking=null,changing=false,prepared=null
+function markPlaying(){if(started)touched=true}
+for(const event of ['pointerdown','keydown','touchstart','wheel'])addEventListener(event,markPlaying,{capture:true,passive:true})
+function later(label){
+ if(document.getElementById('availableVersion'))return
+ const notice=document.createElement('div')
+ notice.id='availableVersion';notice.setAttribute('role','status')
+ notice.textContent='有新版本 '+label+'，下次打开自动更新'
+ notice.style.cssText='position:fixed;z-index:200;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 62px);font:700 14px/1.3 Arial,"Microsoft YaHei",sans-serif;white-space:nowrap;border-radius:20px;background:#ffdb75;color:#432c16;padding:9px 15px;pointer-events:none'
+ document.body.append(notice)
+}
+function applyRelease(next){
+ if(changing||!next||useSaved||document.hidden)return false
+ if(touched){later(next.label);return false}
+ const target=new URL("play44.html",home)
+ target.searchParams.set('release',next.build)
+ changing=true
+ location.replace(target.href)
+ return true
+}
+async function latest(){
+ if(!navigator.onLine||useSaved||changing||!/^https?:$/.test(location.protocol))return false
+ if(prepared)return applyRelease(prepared)
+ if(checking)return checking
+ checking=(async()=>{
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),12000)
   try{
-   const response=await fetch('./version.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
-   if(!response.ok)return;
-   const {label}=await response.json();
-   if(!/^V\d+(\.\d+)*$/.test(label)||label.localeCompare(current,'en',{numeric:true})<=0)return;
-   prompt=document.createElement('button');
-   prompt.id='availableVersion';prompt.textContent='有新版本 '+label+'　↻';
-   prompt.title='点这里重新打开游戏，载入新版本';
-   prompt.style.cssText='position:fixed;z-index:200;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 62px);font:700 14px/1.3 Arial,"Microsoft YaHei",sans-serif;white-space:nowrap;border-radius:20px;border:1px solid #fff6ca;background:#ffdb75;color:#432c16;padding:9px 15px;box-shadow:0 2px 8px #37210533;cursor:pointer';
-   prompt.onclick=()=>{if(confirm('现在重新打开游戏，更新到 '+label+' 吗？取消后可继续玩当前版本。')){const url=new URL(location.href);url.search='?update='+label;location.replace(url)}};
-   document.body.append(prompt)
-  }catch{}finally{active=false}
+   const url=new URL('version.json',home)
+   url.searchParams.set('check',String(Date.now()))
+   const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+   if(!response.ok||response.redirected)return false
+   const next=await response.json()
+   if(!/^V\d+(\.\d+)*$/.test(next.label)||!/^[a-f0-9]{16}$/.test(next.build)||next.build===version)return false
+   if(next.label.localeCompare(currentLabel,'en',{numeric:true})<=0)return false
+   prepared=next
+   return applyRelease(next)
+  }catch{return false}
+  finally{clearTimeout(timer)}
+ })()
+ try{return await checking}finally{checking=null}
+}
+async function beforeOpen(){
+ // 一次检查最多跳转一次。发布节点尚未同步、玩家选择旧版时也能正常游戏。
+ if(firstQuery.has('release')||firstQuery.has('update')||useSaved){
+  history.replaceState(null,'',location.pathname+location.hash)
+  return false
  }
- addEventListener('online',check);addEventListener('pageshow',check);
- document.addEventListener('visibilitychange',check);
- check()
+ // 超过原有的离线等待时间就先启动。网络稍后恢复时继续接收检查结果。
+ return Promise.race([latest(),new Promise(ok=>setTimeout(()=>ok(false),2500))])
+}
+function watchVersion(){
+ started=true
+ if(useSaved)return
+ function resume(){if(!document.hidden&&!changing)latest()}
+ addEventListener('online',resume)
+ addEventListener('pageshow',event=>{if(event.persisted)resume()})
+ document.addEventListener('visibilitychange',resume)
+}
+async function gameWorker(){
+ const sw=navigator.serviceWorker
+ const script=home+'sw.js?auto=1'
+ // 已由同一版入口程序管理，离线启动和返回前台不必重新注册。
+ if(sw.controller?.scriptURL===script)return true
+ const reg=await sw.register(script,{scope:'./',updateViaCache:'none'})
+ if(reg.scope!==home)return false
+ const worker=reg.installing||reg.waiting||reg.active
+ if(!worker)return false
+ if(worker.state!=='activated'&&worker.state!=='redundant'){
+  await new Promise(resolve=>{
+   const done=()=>{if(worker.state==='activated'||worker.state==='redundant'){worker.removeEventListener('statechange',done);resolve()}}
+   worker.addEventListener('statechange',done)
+   done()
+  })
+ }
+ return worker.state==='activated'&&worker.scriptURL===script
 }
 
 pick.onchange=async()=>{
@@ -930,23 +986,21 @@ window.showGameIssue=err=>{
 }
 async function prepare(){
  if(!store||!navigator.serviceWorker)return false
- const registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
- if(registration.scope!==home)return false
- const results=await Promise.all(([["sunny.svg",423,"28d73e402f0479568871d4b98e8e507d29c7feabf503318246ef876a53f7911f"],["sunny-180.png",3715,"b6dd6b64fff5307c8f8b46a7bce5c8479215cd2b5ade7cbac8f99c3e77fba84f"],["sunny-192.png",3829,"0dc68514db0c77835a01ef8b16eaecb094a9ca56a94d02a04d4f1ac833e1c21c"],["sunny-512.png",16638,"2f3674e56cdda514a72c908e9796af0133b738d453c75a363ec7d0e6913c3505"],["ipad44.html",3759,"1e910d54c71223b72c558e9dd1137cab36866703f90a3cf6b2126c96d4bd143c"],["portal44.png",438620,"bec3191bdf6abe55fbdace8104f999e08869f24415c909cc544b5cdeb3bacd55"],["sunny44.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"],["sunny.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"]]).map(async ([path,size,hash])=>{
+ if(!await gameWorker())return false
+ const results=await Promise.all(([["sunny.svg",423,"28d73e402f0479568871d4b98e8e507d29c7feabf503318246ef876a53f7911f"],["sunny-180.png",3715,"b6dd6b64fff5307c8f8b46a7bce5c8479215cd2b5ade7cbac8f99c3e77fba84f"],["sunny-192.png",3829,"0dc68514db0c77835a01ef8b16eaecb094a9ca56a94d02a04d4f1ac833e1c21c"],["sunny-512.png",16638,"2f3674e56cdda514a72c908e9796af0133b738d453c75a363ec7d0e6913c3505"],["ipad44.html",3759,"13fcf9fc5102835b750708e772fbc094c181138c77a64df8175b1a3167acceba"],["portal44.png",438620,"bec3191bdf6abe55fbdace8104f999e08869f24415c909cc544b5cdeb3bacd55"],["sunny44.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"],["sunny.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"]]).map(async ([path,size,hash])=>{
   const hit=await cached(path)
   if(hit&&await valid(await hit.arrayBuffer(),hash,size))return true
   const res=await fetch(home+path,{cache:'no-cache'})
   if(!res.ok||!await valid(await res.clone().arrayBuffer(),hash,size))return false
   return save(path,res)
  }))
- const reg=await navigator.serviceWorker.ready
- return results.every(Boolean)&&reg.scope===home&&!!reg.active
+ return results.every(Boolean)
 }
 const legacy='sunny-home-'+home+'-'
 let prep
 async function install(){
  if(!stored||!await prep)return false
- if(!await save('play44.html',new Response(bootPage,{headers:{'Content-Type':'text/html; charset=utf-8'}})))return false
+ if(!await save('play44.html',new Response(bootPage,{headers:{'X-Game-Loader':'auto','Content-Type':'text/html; charset=utf-8'}})))return false
  const keep=new Set(all.map(([h])=>assetRoot+asset(h)))
  for(const req of await store.keys())if(req.url.startsWith(assetRoot)&&!keep.has(req.url))await store.delete(req)
  return true
@@ -1024,7 +1078,7 @@ async function run(){
   older.hidden=false
   older.onclick=()=>location.replace(home+'play44.html?saved')
  }
- if(location.search==='?saved'||location.search.startsWith('?update='))history.replaceState(null,'',location.pathname)
+ if(await beforeOpen())return
  prep=prepare().catch(()=>false)
  if(old&&!prior)await reusePrevious().catch(()=>{})
  retry.onclick=()=>run().catch(window.showGameIssue)
