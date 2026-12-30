@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="sunny-build" content="fd4846cccfe6d124"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="zh-CN"><meta charset="utf-8"><meta name="sunny-build" content="f4759e6fbeccc810"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<title>晴天小屋 V45.2 · 餐厅的一天</title>
+<title>晴天小屋 V45.3 · 餐厅的一天</title>
 <meta name="theme-color" content="#faf9f5">
 <meta name="apple-mobile-web-app-title" content="晴天小屋">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -755,14 +755,14 @@ body.home:not(.dayOpen,.outdoors,.visiting,.practising,.fallen):has(#loading[hid
 <nav id="motion" aria-label="动作"><button data-walk="rest">站姿</button><button data-walk="loop" aria-pressed="true">原地走</button><button data-walk="go">向前走</button><button data-walk="free">自由走</button><i></i><button id="express" aria-controls="gallery" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10v1m8-1v1m-7 3q3 4 6 0"/></svg>表情</button></nav>
 <div class="actions"><button id="mode" aria-pressed="false">正面投影</button><button id="ref" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.4"/><path d="m4 17 5-4 3 2 5-5 4 4"/></svg>并排对照</button></div></header>
 <button id="door" title="进入晴天小屋"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3zM9 21v-7h6v7"/></svg>晴天小屋</button>
-<div id="veil"></div><div id="homeBar"><div class="sign"><svg width="37" height="37" viewBox="0 0 36 36"><circle cx="18" cy="18" r="8.4" fill="#ffdc8c"/><path d="M18 2v4m0 24v4M2 18h4m24 0h4M6.5 6.5l3 3m17 17 3 3m0-23-3 3m-17 17-3 3"/></svg><div class="homeTitle"><small>晴天小镇</small><h1>晴天小屋</h1><span id="gameVersion" aria-label="当前版本 V45.2">V45.2</span></div></div>
+<div id="veil"></div><div id="homeBar"><div class="sign"><svg width="37" height="37" viewBox="0 0 36 36"><circle cx="18" cy="18" r="8.4" fill="#ffdc8c"/><path d="M18 2v4m0 24v4M2 18h4m24 0h4M6.5 6.5l3 3m17 17 3 3m0-23-3 3m-17 17-3 3"/></svg><div class="homeTitle"><small>晴天小镇</small><h1>晴天小屋</h1><span id="gameVersion" aria-label="当前版本 V45.3">V45.3</span></div></div>
  <div id="destinations" aria-label="去房间"></div>
  <div id="schoolTime" hidden><span></span><button id="period"></button></div>
  <div id="townBar" hidden><button id="townView">回到门厅</button><button id="campusHome" hidden>回校园</button><button id="standUp" hidden>站起来</button><button id="leaveShop">走出门</button></div>
  <div id="outsideTabs" hidden><button id="backHome">回晴天小屋</button><button id="both">看两栋房子</button><button id="visit">去邻家</button><button id="street">家门口小店</button></div>
  <div class="homeTools"><button id="resolution" aria-label="高清画质" aria-pressed="true" title="当前高清，点按切换到流畅">高清</button><button id="whole" aria-label="复位视角" title="复位视角"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.7 7M4 4v6h6"/></svg></button><button id="near" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>跟随她</span></button><button id="studio">手办展示<svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
 </div>
-<section><aside><img alt="手绘原作"></aside><main><canvas aria-label="晴天小屋和猫耳少女"></canvas><p id="loading" role="status"><strong>晴天小屋　V45.2</strong><span id="loadHint">正在打开小屋…</span><progress id="loadBar" max="100" value="0"></progress><span class="startOptions"><button id="tryAgain">重试</button><label>打开本地文件<input id="localGame" type="file"></label></span><button id="older" hidden>玩已保存的版本</button><small id="localTip"></small></p><div id="markers"></div></main>
+<section><aside><img alt="手绘原作"></aside><main><canvas aria-label="晴天小屋和猫耳少女"></canvas><p id="loading" role="status"><strong>晴天小屋　V45.3</strong><span id="loadHint">正在打开小屋…</span><progress id="loadBar" max="100" value="0"></progress><span class="startOptions"><button id="tryAgain">重试</button><label>打开本地文件<input id="localGame" type="file"></label></span><button id="older" hidden>玩已保存的版本</button><small id="localTip"></small></p><div id="markers"></div></main>
 <div id="gallery" hidden>
  <div class="line"><h2>表情展示</h2><button id="slide" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2l9 6-9 6Z"/></svg><span>自动轮播</span></button></div>
  <div id="moods" role="group" aria-label="九种表情"></div>
@@ -817,7 +817,7 @@ const home=new URL('./',location.href).href,assetRoot=home+'assets/'
 const shelf='sunny-parts:'+home
 const alternate='https://raw.githubusercontent.com/liaohoucheng898/sunny-home/main/assets/'
 const all=parts.flat(),total=all.reduce((n,[hash,len])=>n+len,0)
-const memory=new Map(),pending=new Set(),lookup=id=>document.getElementById(id)
+const memory=new Map(),lookup=id=>document.getElementById(id)
 let store=null,done=0,old=false,stored=true,launched=false,packed=null
 const hint=lookup('loadHint'),bar=lookup('loadBar'),layer=lookup('loading')
 const status=lookup('offlineStatus'),retry=lookup('tryAgain'),pick=lookup('localGame')
@@ -828,51 +828,106 @@ async function save(path,response){
  if(!store)return false
  try{await store.put((path.endsWith('.bin')?assetRoot:home)+path,response);return true}catch{return false}
 }
+// 命中本机的文件先核对，下载进度只计算缺的部分。两个地址共享同一个待办队列。
+const lanes=6
+let reused=0,scanning=true
 function report(){
- bar.value=100*done/total
- hint.textContent=(old?'更新小屋　':'打开小屋　')+Math.floor(bar.value)+'%　'+(done/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB'
+ if(scanning){
+  hint.textContent='检查本机资源　'+(done/1e6).toFixed(1)+' MB 可复用'
+  return
+ }
+ const need=total-reused,value=need?Math.floor(100*(done-reused)/need):100
+ bar.value=value
+ hint.textContent=need?(old?'更新小屋　':'下载小屋　')+value+'%　'+((done-reused)/1e6).toFixed(1)+' / '+(need/1e6).toFixed(1)+' MB'+(reused?'　已复用 '+(reused/1e6).toFixed(1)+' MB':''):'资源已齐，正在打开小屋…'
 }
-async function valid(a,digest,size){
- if(!a||a.byteLength!==size)return false;
- const sum=await crypto.subtle.digest('SHA-256',a);
+async function valid(bytes,digest,size){
+ if(!bytes||bytes.byteLength!==size)return false
+ const sum=await crypto.subtle.digest('SHA-256',bytes)
  return Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join('')===digest
 }
 function accept(hash,bytes){
- if(!memory.has(hash)){memory.set(hash,bytes);done+=bytes.byteLength;report()}
+ if(memory.has(hash))return
+ memory.set(hash,bytes);done+=bytes.byteLength;report()
 }
-async function get(path,timeout){
- const abort=new AbortController(),clock=setTimeout(()=>abort.abort(),timeout);
- try{
-  const r=await fetch(path,{signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!r.ok)throw Error('HTTP '+r.status);
-  return await r.arrayBuffer()
- }finally{clearTimeout(clock)}
-}
-const speeds=[0,0];
-async function piece([hash,len],position){
- if(memory.has(hash))return;
- const file=asset(hash),hit=await cached(file);
- const local=hit&&await hit.arrayBuffer().catch(()=>null);
- if(await valid(local,hash,len)){accept(hash,local);return}
- const choices=[assetRoot];
- if(location.hostname==='liaohoucheng898.github.io')choices.push(alternate);
- const start=choices.length===1?0:Math.abs(speeds[0]-speeds[1])>1900?(speeds[0]<speeds[1]?0:1):position%2;
- for(let i=0;i<choices.length;i++){
-  const route=(i+start)%choices.length,t=performance.now();
-  try{
-   const bytes=await get(choices[route]+file,i?22000:12000);
-   if(!await valid(bytes,hash,len))throw Error('文件不完整');
-   speeds[route]=performance.now()-t;
-   accept(hash,bytes);
-   if(!await save(file,new Response(bytes)))stored=false;
-   return
-  }catch{speeds[route]=performance.now()-t+3000}
+async function checkLocal(){
+ bar.removeAttribute('value')
+ const queue=all.slice()
+ async function read(){
+  while(queue.length){
+   const [hash,len]=queue.shift()
+   if(memory.has(hash))continue
+   const hit=await cached(asset(hash))
+   const bytes=hit&&await hit.arrayBuffer().catch(()=>null)
+   if(await valid(bytes,hash,len))accept(hash,bytes)
+  }
  }
- pending.add(position)
+ if(store)await Promise.all(Array.from({length:lanes},read))
+ reused=done;scanning=false;report()
+}
+async function download(){
+ const queue=all.filter(([hash])=>!memory.has(hash))
+ if(!queue.length)return
+ const routes=[assetRoot]
+ if(location.hostname==='liaohoucheng898.github.io')routes.push(alternate)
+ const retry=[],writes=[],waiting=new Map()
+ let cancelled=false
+ async function fetchPart(route,item,timeout,controller){
+  const [hash,len]=item
+  const clock=setTimeout(()=>controller.abort(),timeout)
+  try{
+   const result=await fetch(route+asset(hash),{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!result.ok)throw Error('HTTP '+result.status)
+   const bytes=await result.arrayBuffer()
+   if(!await valid(bytes,hash,len))throw Error('文件不完整')
+   if(!memory.has(hash)){
+    accept(hash,bytes)
+    writes.push(save(asset(hash),new Response(bytes)).then(ok=>{if(!ok)stored=false}))
+   }
+   return true
+  }catch{return false}finally{clearTimeout(clock)}
+ }
+ // 主站先取数据。备用线路只试与主站相同的一段，卡住不占用主站的下载名额。
+ const probe=new AbortController()
+ const probeResult=routes[1]?fetchPart(routes[1],queue[0],12000,probe):Promise.resolve(false)
+ async function worker(route){
+  while(queue.length&&!cancelled){
+   const item=queue.shift(),hash=item[0]
+   if(memory.has(hash))continue
+   const control=new AbortController()
+   waiting.set(hash,control)
+   const ok=await fetchPart(route,item,12000,control)
+   waiting.delete(hash)
+   if(!ok&&!memory.has(hash))retry.push(item)
+   if(!ok&&(route!==assetRoot||!navigator.onLine))break
+  }
+ }
+ const group=route=>Promise.all(Array.from({length:lanes},()=>worker(route)))
+ const main=group(assetRoot)
+ const backup=probeResult.then(ok=>ok&&!cancelled?group(routes[1]):null)
+ await main
+ if(done===total||!navigator.onLine){cancelled=true;probe.abort();for(const c of waiting.values())c.abort()}
+ await backup
+ if(!navigator.onLine||done===total){await Promise.all(writes);return}
+ // 校验出错或超时时只重试未完成的段。两路竞速，先收到正确内容就停止另一路。
+ const remaining=[...retry,...queue].filter(([hash])=>!memory.has(hash))
+ async function repeat(){
+  while(remaining.length&&navigator.onLine){
+   const item=remaining.shift()
+   const controllers=routes.map(()=>new AbortController())
+   const ok=await Promise.any(routes.map(async(route,i)=>{
+    if(!await fetchPart(route,item,22000,controllers[i]))throw Error('线路未完成')
+    return true
+   })).catch(()=>false)
+   controllers.forEach(c=>c.abort())
+   if(!ok&&!navigator.onLine)break
+  }
+ }
+ if(remaining.length)await Promise.all(Array.from({length:lanes},repeat))
+ await Promise.all(writes)
 }
 
 // 仅在入口检查与前台恢复时更新。玩家已开始操作时，留到下一次启动。
-const currentLabel='V45.2'
+const currentLabel='V45.3'
 const firstQuery=new URL(location.href).searchParams
 const useSaved=firstQuery.has('saved')
 let touched=false,started=false,checking=null,changing=false,prepared=null
@@ -895,7 +950,7 @@ function applyRelease(next){
  location.replace(target.href)
  return true
 }
-async function latest(){
+async function latest(onManifest){
  if(!navigator.onLine||useSaved||changing||!/^https?:$/.test(location.protocol))return false
  if(prepared)return applyRelease(prepared)
  if(checking)return checking
@@ -908,9 +963,13 @@ async function latest(){
    const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
    if(!response.ok||response.redirected)return false
    const next=await response.json()
-   if(!/^V\d+(\.\d+)*$/.test(next.label)||!/^[a-f0-9]{16}$/.test(next.build)||next.build===version)return false
+   if(!/^V\d+(\.\d+)*$/.test(next.label)||!/^[a-f0-9]{16}$/.test(next.build))return false
+   if(onManifest)onManifest(next)
+   if(next.build===version)return false
    if(next.label.localeCompare(currentLabel,'en',{numeric:true})<=0)return false
    prepared=next
+   // 本次请求仍返回旧入口，交给页面提示重试，防止节点未同步时反复刷新。
+   if(!started&&firstQuery.get('release')===next.build)return false
    return applyRelease(next)
   }catch{return false}
   finally{clearTimeout(timer)}
@@ -986,8 +1045,8 @@ window.showGameIssue=err=>{
 }
 async function prepare(){
  if(!store||!navigator.serviceWorker)return false
- if(!await gameWorker())return false
- const results=await Promise.all(([["sunny.svg",423,"28d73e402f0479568871d4b98e8e507d29c7feabf503318246ef876a53f7911f"],["sunny-180.png",3715,"b6dd6b64fff5307c8f8b46a7bce5c8479215cd2b5ade7cbac8f99c3e77fba84f"],["sunny-192.png",3829,"0dc68514db0c77835a01ef8b16eaecb094a9ca56a94d02a04d4f1ac833e1c21c"],["sunny-512.png",16638,"2f3674e56cdda514a72c908e9796af0133b738d453c75a363ec7d0e6913c3505"],["ipad44.html",3759,"13fcf9fc5102835b750708e772fbc094c181138c77a64df8175b1a3167acceba"],["portal44.png",438620,"bec3191bdf6abe55fbdace8104f999e08869f24415c909cc544b5cdeb3bacd55"],["sunny44.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"],["sunny.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"]]).map(async ([path,size,hash])=>{
+ if(!await registration)return false
+ const results=await Promise.all(([["sunny.svg",423,"28d73e402f0479568871d4b98e8e507d29c7feabf503318246ef876a53f7911f"],["sunny-180.png",3715,"b6dd6b64fff5307c8f8b46a7bce5c8479215cd2b5ade7cbac8f99c3e77fba84f"],["sunny-192.png",3829,"0dc68514db0c77835a01ef8b16eaecb094a9ca56a94d02a04d4f1ac833e1c21c"],["sunny-512.png",16638,"2f3674e56cdda514a72c908e9796af0133b738d453c75a363ec7d0e6913c3505"],["ipad44.html",3759,"66d512026322544a40eb126a87c920882816157b6ae9b20824ceae92a9cdfa94"],["portal44.png",438620,"bec3191bdf6abe55fbdace8104f999e08869f24415c909cc544b5cdeb3bacd55"],["sunny44.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"],["sunny.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"]]).map(async ([path,size,hash])=>{
   const hit=await cached(path)
   if(hit&&await valid(await hit.arrayBuffer(),hash,size))return true
   const res=await fetch(home+path,{cache:'no-cache'})
@@ -997,12 +1056,12 @@ async function prepare(){
  return results.every(Boolean)
 }
 const legacy='sunny-home-'+home+'-'
-let prep
+let registration
 async function install(){
- if(!stored||!await prep)return false
+ if(!stored||!await prepare())return false
  if(!await save('play44.html',new Response(bootPage,{headers:{'X-Game-Loader':'auto','Content-Type':'text/html; charset=utf-8'}})))return false
  const keep=new Set(all.map(([h])=>assetRoot+asset(h)))
- for(const req of await store.keys())if(req.url.startsWith(assetRoot)&&!keep.has(req.url))await store.delete(req)
+ if(!useSaved)for(const req of await store.keys())if(req.url.startsWith(assetRoot)&&!keep.has(req.url))await store.delete(req)
  return true
 }
 async function finish(){
@@ -1016,16 +1075,15 @@ async function finish(){
 window.addEventListener('sunny-ready',()=>{
  launched=true;memory.clear();watchVersion();finish()
 },{once:true})
-// V44 已经完整下载过的模型和窗景先从本机还原，再按新版清单逐段核对。
+// V44 内嵌模型可以逐段复用。V42 的模型编码不同，但相同窗景也可以单独取回。
 async function reusePrevious(){
  const cachedPage=await caches.match(home+'play44.html')
- if(!cachedPage)return
- const text=await cachedPage.text()
- if(!text.includes('window.kittenPart('))return
+ const text=cachedPage?await cachedPage.text():''
  let i=0
  for(const hit of text.matchAll(/window\.kittenPart\("([A-Za-z0-9+/=]+)",(\d+)\)/g)){
   const entry=parts[0][i++]
   if(!entry)break
+  if(memory.has(entry[0]))continue
   const bytes=Uint8Array.from(atob(hit[1]),c=>c.charCodeAt(0)).buffer
   if(await valid(bytes,...entry)){
    accept(entry[0],bytes)
@@ -1038,26 +1096,27 @@ async function reusePrevious(){
  let at=0
  for(const entry of parts[2]){
   const piece=array.slice(at,at+entry[1]);at+=entry[1]
+  if(memory.has(entry[0]))continue
   if(await valid(piece,...entry)){
    accept(entry[0],piece)
    if(!await save(asset(entry[0]),new Response(piece)))stored=false
   }
  }
 }
+function paused(text,restart){
+ layer.classList.add('failed');hint.textContent=text;older.hidden=!old
+ retry.textContent=restart?'重新检查':'继续下载'
+ retry.onclick=restart?()=>location.replace(home+'play44.html?update=retry'):()=>run().catch(window.showGameIssue)
+}
+let working=false
 async function run(){
- layer.classList.remove('failed');pending.clear();report()
- const work=all.map((p,i)=>i).filter(i=>!memory.has(all[i][0]))
- async function progress(){
-  while(work.length){
-   const i=work.shift()
-   await piece(all[i],i)
-   if(pending.size&&!navigator.onLine)break
-  }
- }
- await Promise.all(Array.from({length:6},progress))
- if(pending.size||done!==total){
-  hint.textContent='下载暂停，已完成 '+Math.floor(bar.value)+'%。联网后可以接着下载。'
-  layer.classList.add('failed');retry.textContent='继续下载';return
+ if(working||launched)return
+ working=true
+ layer.classList.remove('failed');older.hidden=true;report()
+ try{await download()}finally{working=false}
+ if(done!==total){
+  paused('下载暂停，已完成 '+Math.floor(bar.value)+'%。联网后可以接着下载。',false)
+  return
  }
  hint.textContent='正在布置房间…'
  const [model,source,sky]=parts.map(block=>new Blob(block.map(([h])=>memory.get(h))))
@@ -1074,15 +1133,24 @@ async function run(){
  try{store=await caches.open(shelf)}catch{}
  const prior=await cached('play44.html')
  old=prior?!(await prior.text()).includes('content="'+version+'"'):!!store&&(await caches.keys()).some(name=>name.startsWith(legacy))
- if(old){
-  older.hidden=false
-  older.onclick=()=>location.replace(home+'play44.html?saved')
- }
- if(await beforeOpen())return
- prep=prepare().catch(()=>false)
- if(old&&!prior)await reusePrevious().catch(()=>{})
- retry.onclick=()=>run().catch(window.showGameIssue)
+ if(old)older.onclick=()=>location.replace(home+'play44.html?saved')
  window.addEventListener('online',()=>{if(!launched&&layer.classList.contains('failed'))retry.click()})
+ hint.textContent='正在确认最新版本…'
+ bar.removeAttribute('value')
+ // 联网时等待正式清单。离线或玩家明确选择已保存版本时仍能从原图标启动。
+ if(!useSaved&&navigator.onLine){
+  let verified=false
+  if(await latest(info=>{verified=info.build===version&&info.label===currentLabel}))return
+  if(!verified){
+   if(prior&&!old){old=true;older.onclick=()=>location.replace(home+'play44.html?saved')}
+   paused('暂时无法确认最新版，进度和已保存的游戏都在。',true)
+   return
+  }
+ }
+ if(firstQuery.has('release')||firstQuery.has('update')||useSaved)history.replaceState(null,'',location.pathname+location.hash)
+ registration=store&&navigator.serviceWorker?gameWorker().catch(()=>false):false
+ if(old&&!prior)await reusePrevious().catch(()=>{})
+ await checkLocal()
  await run()
 })().catch(window.showGameIssue)
 })()
