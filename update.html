@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="sunny-build" content="3d24cd81c93eaaad"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="zh-CN"><meta charset="utf-8"><meta name="sunny-build" content="aa1f4b0298c15df2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<title>晴天小屋 V45 · 餐厅的一天</title>
+<title>晴天小屋 V45.1 · 餐厅的一天</title>
 <meta name="theme-color" content="#faf9f5">
 <meta name="apple-mobile-web-app-title" content="晴天小屋">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -237,7 +237,7 @@ body.moonlight #destinations button[aria-pressed=true]{color:#384860;background:
 @media(max-width:420px){#homeDock nav button{font-size:12px;padding:10px 1.05vw}}
 @media(max-height:520px){
  #destinations{position:static;transform:none;padding:1px}#destinations button{padding:5px 7px;font-size:11px}
- #homeBar .sign{display:none}#homeBar .homeTools{margin-left:auto}
+ #homeBar .sign :is(svg,small){display:none}
  #homeDock nav button{padding:7px 1.2vw}
  .home section{height:calc(100dvh - 89px)!important;margin-top:42px!important}
 }
@@ -504,11 +504,27 @@ body:has(#loading:not([hidden])) #things{visibility:hidden}
  #clubLayer.onStage h2{font-size:14px}
 }
 
-#homeBar #gameVersion{flex:none;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 0 12px;border:1.5px solid #fff1d2;border-radius:10px;box-shadow:0 2px 5px #51271123;padding:6px 11px;background:#823c26;color:#fff9e9;font:800 clamp(16px,1.35vw,20px)/1 Arial,sans-serif;letter-spacing:.035em;font-variant-numeric:tabular-nums}
-@media(max-width:920px){#homeBar #gameVersion{font-size:15px;padding:5px 9px;margin-left:6px}}
-@media(max-width:600px){#homeBar #gameVersion{margin-left:0;font-size:14px;padding:5px 8px}}
-@media(min-width:921px) and (max-width:1120px){#homeBar .sign svg{display:none}#homeBar .sign h1{font-size:18px}#homeBar .homeTools button{padding-inline:8px}}
-@media(max-width:380px){#homeBar .sign{display:none}#homeBar #gameVersion{margin-left:0}}
+/* 版本牌与游戏名同排。房间选择和工具栏单独排布。 */
+#homeBar .sign{flex:none;white-space:nowrap}
+.homeTitle{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px}
+.homeTitle small{grid-column:1/-1}
+#homeBar #gameVersion{display:inline-flex;align-items:center;justify-content:center;border:1px solid #fff1d2;border-radius:8px;padding:4px 10px;background:#823c26;color:#fff9e9;font:700 clamp(16px,1.2vw,19px)/1 Arial,sans-serif;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+@media(max-width:1150px){
+ #homeBar .sign svg{display:none}#homeBar .sign h1{font-size:18px}#homeBar .homeTools button{padding-inline:8px}
+ .homeTitle{column-gap:8px}#homeBar #gameVersion{font-size:15px;padding:4px 8px}
+}
+@media(min-width:601px) and (max-width:1030px){#destinations button,#destinations [data-room=garden]{font-size:12px;padding-inline:8px}}
+@media(max-width:600px),(max-height:520px){
+ #homeBar .sign h1{font-size:16px}#homeBar #gameVersion{font-size:14px;padding:4px 7px}
+ .homeTitle{column-gap:6px}
+}
+@media(max-width:380px),(max-width:710px) and (max-height:520px){
+ #homeBar .sign small{display:none}#homeBar .homeTools{gap:2px}#homeBar .homeTools :is(#resolution,#whole,#near,#studio){padding-inline:4px}
+ #homeBar .sign h1{font-size:15px;letter-spacing:0}#homeBar #gameVersion{font-size:13px;padding-inline:5px}
+}
+@media(max-width:710px) and (max-height:520px){
+ #destinations button,#destinations [data-room=garden]{font-size:11px;padding-inline:3px}
+}
 html,body{width:100%;max-width:100%;overflow:hidden}
 body{position:fixed;inset:0}
 #loading{font-size:16px}
@@ -739,14 +755,14 @@ body.home:not(.dayOpen,.outdoors,.visiting,.practising,.fallen):has(#loading[hid
 <nav id="motion" aria-label="动作"><button data-walk="rest">站姿</button><button data-walk="loop" aria-pressed="true">原地走</button><button data-walk="go">向前走</button><button data-walk="free">自由走</button><i></i><button id="express" aria-controls="gallery" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10v1m8-1v1m-7 3q3 4 6 0"/></svg>表情</button></nav>
 <div class="actions"><button id="mode" aria-pressed="false">正面投影</button><button id="ref" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.4"/><path d="m4 17 5-4 3 2 5-5 4 4"/></svg>并排对照</button></div></header>
 <button id="door" title="进入晴天小屋"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3zM9 21v-7h6v7"/></svg>晴天小屋</button>
-<div id="veil"></div><div id="homeBar"><div class="sign"><svg width="37" height="37" viewBox="0 0 36 36"><circle cx="18" cy="18" r="8.4" fill="#ffdc8c"/><path d="M18 2v4m0 24v4M2 18h4m24 0h4M6.5 6.5l3 3m17 17 3 3m0-23-3 3m-17 17-3 3"/></svg><div><small>晴天小镇</small><h1>晴天小屋</h1></div></div>
+<div id="veil"></div><div id="homeBar"><div class="sign"><svg width="37" height="37" viewBox="0 0 36 36"><circle cx="18" cy="18" r="8.4" fill="#ffdc8c"/><path d="M18 2v4m0 24v4M2 18h4m24 0h4M6.5 6.5l3 3m17 17 3 3m0-23-3 3m-17 17-3 3"/></svg><div class="homeTitle"><small>晴天小镇</small><h1>晴天小屋</h1><span id="gameVersion" aria-label="当前版本 V45.1">V45.1</span></div></div>
  <div id="destinations" aria-label="去房间"></div>
  <div id="schoolTime" hidden><span></span><button id="period"></button></div>
  <div id="townBar" hidden><button id="townView">回到门厅</button><button id="campusHome" hidden>回校园</button><button id="standUp" hidden>站起来</button><button id="leaveShop">走出门</button></div>
  <div id="outsideTabs" hidden><button id="backHome">回晴天小屋</button><button id="both">看两栋房子</button><button id="visit">去邻家</button><button id="street">家门口小店</button></div>
- <span id="gameVersion" aria-label="当前版本 V45">V45</span><div class="homeTools"><button id="resolution" aria-label="高清画质" aria-pressed="true" title="当前高清，点按切换到流畅">高清</button><button id="whole" aria-label="复位视角" title="复位视角"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.7 7M4 4v6h6"/></svg></button><button id="near" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>跟随她</span></button><button id="studio">手办展示<svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
+ <div class="homeTools"><button id="resolution" aria-label="高清画质" aria-pressed="true" title="当前高清，点按切换到流畅">高清</button><button id="whole" aria-label="复位视角" title="复位视角"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.7 7M4 4v6h6"/></svg></button><button id="near" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>跟随她</span></button><button id="studio">手办展示<svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
 </div>
-<section><aside><img alt="手绘原作"></aside><main><canvas aria-label="晴天小屋和猫耳少女"></canvas><p id="loading" role="status"><strong>晴天小屋　V45</strong><span id="loadHint">正在打开小屋…</span><progress id="loadBar" max="100" value="0"></progress><span class="startOptions"><button id="tryAgain">重试</button><label>打开本地文件<input id="localGame" type="file"></label></span><button id="older" hidden>玩已保存的版本</button><small id="localTip"></small></p><div id="markers"></div></main>
+<section><aside><img alt="手绘原作"></aside><main><canvas aria-label="晴天小屋和猫耳少女"></canvas><p id="loading" role="status"><strong>晴天小屋　V45.1</strong><span id="loadHint">正在打开小屋…</span><progress id="loadBar" max="100" value="0"></progress><span class="startOptions"><button id="tryAgain">重试</button><label>打开本地文件<input id="localGame" type="file"></label></span><button id="older" hidden>玩已保存的版本</button><small id="localTip"></small></p><div id="markers"></div></main>
 <div id="gallery" hidden>
  <div class="line"><h2>表情展示</h2><button id="slide" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2l9 6-9 6Z"/></svg><span>自动轮播</span></button></div>
  <div id="moods" role="group" aria-label="九种表情"></div>
@@ -884,7 +900,7 @@ function watchVersion(){
 pick.onchange=async()=>{
   const file=pick.files[0];if(!file)return
   pick.value=''
-  const known={42391769:'052a0a0c2c4fa56f73d868441b9ece8ae79f6c34ef45fe4761891ba737ebe7c8',42390472:'cf4c437e9df656f5262dd400ee026509496535c6f58bb9fc93578d0ad663fd66',42300565:'a559dffeccda7bdd39a3a4d5b39d6433f0fc95677e789618c54e1f93652f15c5',42291745:'98c68046f1edeb5a075994faf6409c11481d66016efd0ee83787771838c4a74e'}
+  const known={42391769:'052a0a0c2c4fa56f73d868441b9ece8ae79f6c34ef45fe4761891ba737ebe7c8',42392495:'38893a0c009ed6e1cced452ebf2ae5f64ea5c4a1ea8d91ac7379aac8f3482d5b',42390472:'cf4c437e9df656f5262dd400ee026509496535c6f58bb9fc93578d0ad663fd66',42300565:'a559dffeccda7bdd39a3a4d5b39d6433f0fc95677e789618c54e1f93652f15c5',42291745:'98c68046f1edeb5a075994faf6409c11481d66016efd0ee83787771838c4a74e'}
   const msg=document.querySelector('#localTip')
   try{
    if(!known[file.size])throw Error()
@@ -899,7 +915,7 @@ pick.onchange=async()=>{
    frame.sandbox='allow-scripts'
    frame.src=URL.createObjectURL(new Blob([file],{type:'text/html;charset=utf-8'}))
    document.body.replaceChildren(frame)
-  }catch{msg.textContent='请选择完整的《晴天小屋》V45 触屏离线文件。'}
+  }catch{msg.textContent='请选择完整的《晴天小屋》V45.1 触屏离线文件。'}
  }
  
 for(const name of ['gesturestart','gesturechange','gestureend']){
@@ -916,7 +932,7 @@ async function prepare(){
  if(!store||!navigator.serviceWorker)return false
  const registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
  if(registration.scope!==home)return false
- const results=await Promise.all(([["sunny.svg",423,"28d73e402f0479568871d4b98e8e507d29c7feabf503318246ef876a53f7911f"],["sunny-180.png",3715,"b6dd6b64fff5307c8f8b46a7bce5c8479215cd2b5ade7cbac8f99c3e77fba84f"],["sunny-192.png",3829,"0dc68514db0c77835a01ef8b16eaecb094a9ca56a94d02a04d4f1ac833e1c21c"],["sunny-512.png",16638,"2f3674e56cdda514a72c908e9796af0133b738d453c75a363ec7d0e6913c3505"],["ipad44.html",3757,"6d8f0ee0f11fb12670e595f1cd8a55a7e5ed33a3b94f8d9060a1abcdffa87471"],["portal44.png",438620,"bec3191bdf6abe55fbdace8104f999e08869f24415c909cc544b5cdeb3bacd55"],["sunny44.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"],["sunny.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"]]).map(async ([path,size,hash])=>{
+ const results=await Promise.all(([["sunny.svg",423,"28d73e402f0479568871d4b98e8e507d29c7feabf503318246ef876a53f7911f"],["sunny-180.png",3715,"b6dd6b64fff5307c8f8b46a7bce5c8479215cd2b5ade7cbac8f99c3e77fba84f"],["sunny-192.png",3829,"0dc68514db0c77835a01ef8b16eaecb094a9ca56a94d02a04d4f1ac833e1c21c"],["sunny-512.png",16638,"2f3674e56cdda514a72c908e9796af0133b738d453c75a363ec7d0e6913c3505"],["ipad44.html",3759,"1e910d54c71223b72c558e9dd1137cab36866703f90a3cf6b2126c96d4bd143c"],["portal44.png",438620,"bec3191bdf6abe55fbdace8104f999e08869f24415c909cc544b5cdeb3bacd55"],["sunny44.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"],["sunny.webmanifest",405,"49a41454abcb999b5075538973ae5149e59cff3b484a5833ffdd612659415453"]]).map(async ([path,size,hash])=>{
   const hit=await cached(path)
   if(hit&&await valid(await hit.arrayBuffer(),hash,size))return true
   const res=await fetch(home+path,{cache:'no-cache'})
